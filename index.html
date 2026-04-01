@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PacVimWeb – Vim 小游戏</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>🕹️ PacVim<span class="accent">Web</span></h1>
+      <p class="subtitle">用 Vim 键位操控角色，吃掉所有的点！</p>
+    </header>
+
+    <div id="hud">
+      <div class="hud-item">
+        <span class="hud-label">分数</span>
+        <span class="hud-value" id="score">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">关卡</span>
+        <span class="hud-value" id="level">1</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">生命</span>
+        <span class="hud-value" id="lives">♥ ♥ ♥</span>
+      </div>
+    </div>
+
+    <div id="game-wrapper">
+      <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <div id="controls-panel">
+      <h3>Vim 控制键</h3>
+      <div class="key-table">
+        <div class="key-row"><kbd>h</kbd><span>←  左移</span></div>
+        <div class="key-row"><kbd>l</kbd><span>→  右移</span></div>
+        <div class="key-row"><kbd>k</kbd><span>↑  上移</span></div>
+        <div class="key-row"><kbd>j</kbd><span>↓  下移</span></div>
+        <div class="key-row"><kbd>w</kbd><span>向右跳词</span></div>
+        <div class="key-row"><kbd>b</kbd><span>向左跳词</span></div>
+        <div class="key-row"><kbd>0</kbd> / <kbd>^</kbd><span>行首</span></div>
+        <div class="key-row"><kbd>$</kbd><span>行尾</span></div>
+        <div class="key-row"><kbd>g</kbd><kbd>g</kbd><span>顶部</span></div>
+        <div class="key-row"><kbd>G</kbd><span>底部</span></div>
+      </div>
+      <div class="hint">🟡 大点 = 能量球：吃后幽灵变蓝，可反击！</div>
+    </div>
+
+    <!-- Overlay for start / level-up / game-over -->
+    <div id="overlay">
+      <div id="overlay-box">
+        <h2 id="overlay-title">PacVimWeb</h2>
+        <p id="overlay-msg">使用 <kbd>h j k l</kbd> 操控角色，吃掉所有小点！<br>吃大点后幽灵变蓝，可反击。</p>
+        <button id="overlay-btn">开始游戏</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

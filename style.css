@@ -1,0 +1,178 @@
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0a0a16;
+  color: #c8ffc8;
+  font-family: 'Courier New', Courier, monospace;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 16px 8px 32px;
+}
+
+/* ── App Shell ── */
+#app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 900px;
+}
+
+/* ── Header ── */
+header {
+  text-align: center;
+  padding: 8px 0 4px;
+}
+header h1 {
+  font-size: 2.2rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #44ff44;
+  text-shadow: 0 0 12px #44ff44, 0 0 24px #44ff44;
+}
+header h1 .accent { color: #ffdd44; text-shadow: 0 0 12px #ffdd44; }
+.subtitle {
+  font-size: 0.85rem;
+  color: #88cc88;
+  margin-top: 4px;
+}
+
+/* ── HUD ── */
+#hud {
+  display: flex;
+  gap: 32px;
+  background: #111122;
+  border: 1px solid #334433;
+  border-radius: 6px;
+  padding: 8px 24px;
+}
+.hud-item { display: flex; flex-direction: column; align-items: center; }
+.hud-label { font-size: 0.7rem; color: #669966; letter-spacing: 1px; }
+.hud-value {
+  font-size: 1.3rem;
+  color: #44ff44;
+  font-weight: bold;
+  min-width: 60px;
+  text-align: center;
+}
+
+/* ── Game + Controls layout ── */
+#game-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+#gameCanvas {
+  display: block;
+  border: 2px solid #334433;
+  border-radius: 4px;
+  box-shadow: 0 0 20px rgba(68, 255, 68, 0.15);
+}
+
+/* ── Controls Panel ── */
+#controls-panel {
+  background: #111122;
+  border: 1px solid #334433;
+  border-radius: 6px;
+  padding: 12px 20px;
+  width: 100%;
+  max-width: 588px;   /* matches canvas width */
+}
+#controls-panel h3 {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: #669966;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.key-table {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+.key-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #aaccaa;
+  white-space: nowrap;
+}
+kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  background: #1e2a1e;
+  border: 1px solid #44aa44;
+  border-radius: 3px;
+  color: #44ff44;
+  font-size: 0.8rem;
+  font-family: inherit;
+  box-shadow: 0 2px 0 #224422;
+}
+.hint {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: #998844;
+}
+
+/* ── Overlay ── */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+#overlay.hidden { display: none; }
+
+#overlay-box {
+  background: #0d0d22;
+  border: 2px solid #44ff44;
+  border-radius: 10px;
+  padding: 36px 48px;
+  text-align: center;
+  max-width: 380px;
+  box-shadow: 0 0 40px rgba(68, 255, 68, 0.3);
+}
+#overlay-title {
+  font-size: 1.8rem;
+  color: #44ff44;
+  text-shadow: 0 0 10px #44ff44;
+  margin-bottom: 16px;
+  letter-spacing: 2px;
+}
+#overlay-msg {
+  font-size: 0.9rem;
+  color: #aaccaa;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+#overlay-btn {
+  background: #44ff44;
+  color: #0a0a16;
+  border: none;
+  padding: 10px 32px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+#overlay-btn:hover {
+  background: #88ff88;
+  box-shadow: 0 0 12px #44ff44;
+}
+
+/* ── Responsive ── */
+@media (max-width: 620px) {
+  header h1 { font-size: 1.6rem; }
+  #hud { gap: 16px; padding: 6px 12px; }
+  #overlay-box { padding: 24px 20px; margin: 16px; }
+}
