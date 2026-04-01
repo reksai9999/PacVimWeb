@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PacVim - Learn Vim Through Play</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Start Screen -->
+        <div id="startScreen" class="screen active">
+            <div class="screen-content">
+                <h1 class="pixel-title title-glow" id="mainTitle">PacVim</h1>
+                <p class="subtitle" id="mainSubtitle"></p>
+                <div class="menu" id="startMenu"></div>
+                <p class="footer-hint" id="startHint"></p>
+            </div>
+        </div>
+
+        <!-- Game Screen (HUD overlay) -->
+        <div id="gameScreen" class="screen">
+            <div id="hud">
+                <div id="hudLeft">
+                    <span id="hudLives"></span>
+                    <span id="hudLevel"></span>
+                </div>
+                <div id="hudCenter">
+                    <span id="hudScore"></span>
+                </div>
+                <div id="hudRight">
+                    <span id="hudTimer"></span>
+                </div>
+            </div>
+            <div id="gameHints"></div>
+            <div id="gameHudBottom">
+                <span id="hudPoints"></span>
+                <span id="hudBuffer"></span>
+            </div>
+        </div>
+
+        <!-- Level Complete Screen -->
+        <div id="levelCompleteScreen" class="screen">
+            <div class="screen-content">
+                <h2 class="pixel-title title-glow" id="lcTitle"></h2>
+                <div class="stats">
+                    <p><span id="lcTimeLabel"></span>: <span id="lcTime"></span></p>
+                    <p><span id="lcScoreLabel"></span>: <span id="lcScore"></span></p>
+                    <p><span id="lcBonusLabel"></span>: <span id="lcBonus"></span></p>
+                    <p><span id="lcLivesLabel"></span>: <span id="lcLives"></span></p>
+                    <p id="lcExtraLife" style="display:none"></p>
+                </div>
+                <p class="blink-text" id="lcHint"></p>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameOverScreen" class="screen">
+            <div class="screen-content">
+                <h2 class="pixel-title title-red" id="goTitle"></h2>
+                <div class="stats">
+                    <p><span id="goScoreLabel"></span>: <span id="goScore"></span></p>
+                    <p><span id="goLevelLabel"></span>: <span id="goLevel"></span></p>
+                </div>
+                <div class="menu" id="gameOverMenu"></div>
+            </div>
+        </div>
+
+        <!-- Level Select Screen -->
+        <div id="levelSelectScreen" class="screen">
+            <div class="screen-content">
+                <h2 class="pixel-title" id="lsTitle"></h2>
+                <div id="levelGrid" class="level-grid"></div>
+                <p class="footer-hint" id="lsHint"></p>
+            </div>
+        </div>
+
+        <!-- Help Screen -->
+        <div id="helpScreen" class="screen">
+            <div class="screen-content help-content" id="helpContent">
+                <h2 class="pixel-title" id="helpTitle"></h2>
+                <div id="helpBody"></div>
+                <p class="footer-hint" id="helpHint"></p>
+            </div>
+        </div>
+
+        <!-- Death overlay -->
+        <div id="deathOverlay" class="screen">
+            <div class="death-text">
+                <p class="pixel-title title-red blink-text" id="deathText"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/constants.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/maps.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/ghost.js"></script>
+    <script src="js/camera.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/screen.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
