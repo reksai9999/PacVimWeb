@@ -135,6 +135,47 @@ body {
     color: #FFD700;
 }
 
+/* 备案信息栏 */
+#beianBar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    padding: 6px 0 8px;
+    z-index: 20;
+    pointer-events: none;
+}
+
+#beianBar a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(6px, 0.75vw, 9px);
+    color: #3A3A4E;
+    text-decoration: none;
+    pointer-events: auto;
+    transition: color 0.2s;
+    letter-spacing: 0.5px;
+}
+
+#beianBar a:hover {
+    color: #5A5A7E;
+}
+
+#beianBar img {
+    width: clamp(12px, 1.2vw, 16px);
+    height: clamp(12px, 1.2vw, 16px);
+    image-rendering: pixelated;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+}
+
+#beianBar a:hover img {
+    opacity: 0.8;
+}
+
 /* Footer hints */
 .footer-hint {
     font-family: 'Press Start 2P', monospace;
