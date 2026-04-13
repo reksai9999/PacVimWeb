@@ -141,7 +141,9 @@ body {
     bottom: 0;
     left: 0;
     width: 100%;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     padding: 6px 0 8px;
     z-index: 20;
     pointer-events: none;
@@ -162,6 +164,13 @@ body {
 
 #beianBar a:hover {
     color: #5A5A7E;
+}
+
+.beian-sep {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(6px, 0.75vw, 9px);
+    color: #2A2A3E;
+    margin: 0 8px;
 }
 
 #beianBar img {
